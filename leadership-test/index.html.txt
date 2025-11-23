@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leadership Readiness Test für junge Führungskräfte - Teste deine Führungskompetenz in 6 Dimensionen">
+    <title>Leadership Readiness Test | Bin ich bereit zu führen?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: #ffd700;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .dimension {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .dimension h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2d3748;
+            font-size: 1.05em;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: #eef2ff;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .results {
+            display: none;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .score-number {
+            font-size: 4em;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .score-label {
+            font-size: 1.5em;
+            opacity: 0.9;
+        }
+        
+        .dimension-result {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+        
+        .dimension-result h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dimension-bar {
+            background: #e2e8f0;
+            height: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .dimension-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .status-strength {
+            background: #48bb78;
+            color: white;
+        }
+        
+        .status-solid {
+            background: #ed8936;
+            color: white;
+        }
+        
+        .status-develop {
+            background: #f56565;
+            color: white;
+        }
+        
+        .insight {
+            color: #4a5568;
+            font-style: italic;
+            margin-top: 10px;
+            padding-left: 15px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .cta-section {
+            background: #f7fafc;
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .cta-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .cta-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .cta-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .cta-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        
+        .cta-card p {
+            color: #4a5568;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+        }
+        
+        .cta-btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        
+        .cta-btn:hover {
+            background: #764ba2;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 20px;
+            }
+            .dimension {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Leadership Readiness Test</h1>
+            <p>Bist du bereit zu führen? Finde es in 5 Minuten heraus.</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <form id="testForm">
+                <!-- Dimension 1: Kommunikations-Kompetenz -->
+                <div class="dimension">
+                    <h2>💬 Kommunikations-Kompetenz</h2>
+                    
+                    <div class="question">
+                        <div class="question-text">1. Ein Mitarbeiter versteht deine Anweisung nicht. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="0">
+                                Wiederholst die Anweisung lauter
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="2">
+                                Formulierst klarer und fragst nach Verständnis
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="1">
+                                Ärgerst dich innerlich, lässt es aber stehen
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">2. Du musst einem Kollegen Kritik geben. Dein erster Gedanke:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="0">
+                                „Hoffentlich nimmt er das nicht persönlich"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="2">
+                                „Ich werde das sachlich und konstruktiv ansprechen"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="1">
+                                „Vielleicht löst sich das von selbst"
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">3. Im Team-Meeting: Ein Kollege fällt dir ins Wort. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="0">
+                                Lässt es laufen, um Konflikt zu vermeiden
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="2">
+                                Stoppst ihn freundlich: „Lass mich bitte ausreden"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="1">
+                                Wirst innerlich genervt, sagst aber nichts
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">4. Ein Mitarbeiter versteht deine Mail falsch. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="0">
+                                Schreibst nochmal und hoffst, es passt
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="2">
+                                Greifst sofort zum Telefon und klärst es
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="1">
+                                Gibst jemand anderem die Schuld
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">5. Du willst Erwartungen klarstellen. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="0">
+                                Redest um den heißen Brei
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="2">
+                                Sagst konkret: „Mir ist wichtig, dass …"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="1">
+                                Hoffst, dass sich das Team selbst organisiert
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">6. Du musst schlechte Nachrichten überbringen. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q6" value="0">
+                                Verzögerst es so lange wie möglich
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="2">
+                                Sagst es offen, aber empathisch
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="1">
+                                Schreibst eine unklare Mail
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">7. Im Gespräch schweift jemand ständig ab. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q7" value="0">
+                                Lässt ihn reden, damit es nicht unangenehm wird
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="2">
+                                Steuerst zurück: „Lass uns beim Thema bleiben"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="1">
+                                Wechselst einfach selbst das Thema
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimension 2: Konflikt-Management -->
+                <div class="dimension">
+                    <h2>⚡ Konflikt-Management</h2>
+                    
+                    <div class="question">
+                        <div class="question-text">8. Zwei Mitarbeiter streiten laut. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="0">
+                                Hoffst, es beruhigt sich von selbst
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="2">
+                                Unterbrichst: „Wir klären das strukturiert"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="1">
+                                Gehst raus und lässt sie allein
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">9. Ein Mitarbeiter widerspricht dir offen. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q9" value="0">
+                                Wirst defensiv
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="2">
+                                Bleibst ruhig: „Lass uns das nach der Runde besprechen"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="1">
+                                Rechtfertigst dich sofort
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">10. Zwei Kollegen sabotieren sich gegenseitig. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q10" value="0">
+                                Übergehst das Problem
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="2">
+                                Führst ein Moderationsgespräch
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="1">
+                                Nimmst Partei
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">11. In Konflikten: Du …</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q11" value="0">
+                                Ziehst dich zurück
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q11" value="2">
+                                Analysierst Fakten, suchst Lösungen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q11" value="1">
+                                Wirst ungeduldig
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">12. Ein Mitarbeiter wird laut. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q12" value="0">
+                                Konterst ebenfalls laut
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q12" value="2">
+                                Bleibst sachlich: „Ich verstehe deinen Ärger – lass uns die Fakten anschauen"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q12" value="1">
+                                Wechselst das Thema
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">13. Du selbst bist verärgert. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q13" value="0">
+                                Sagst nichts und ziehst dich zurück
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q13" value="2">
+                                Benennst klar dein Gefühl und dein Anliegen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q13" value="1">
+                                Machst eine ironische Bemerkung
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">14. Bei schwelenden Konflikten im Team:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q14" value="0">
+                                Ignorierst du sie
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q14" value="2">
+                                Holst du die Beteiligten zusammen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q14" value="1">
+                                Sprichst du nur mit einem Beteiligten
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimension 3: Entscheidungs-Stärke -->
+                <div class="dimension">
+                    <h2>🎲 Entscheidungs-Stärke</h2>
+                    
+                    <div class="question">
+                        <div class="question-text">15. Zwei gleichwertige Optionen. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q15" value="0">
+                                Fragst alle und wartest
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q15" value="2">
+                                Definierst Kriterien, entscheidest klar
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q15" value="1">
+                                Schiebst auf
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">16. Projekt gerät in Gefahr. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q16" value="0">
+                                Hoffst, es löst sich
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q16" value="2">
+                                Analysierst, setzt Sofortmaßnahmen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q16" value="1">
+                                Schiebst auf andere
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">17. Du fühlst dich unsicher bei einer Entscheidung. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q17" value="0">
+                                Vermeidest sie
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q17" value="2">
+                                Holst Fakten & entscheidest
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q17" value="1">
+                                Hoffst auf Eingebung
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">18. Du musst spontan entscheiden. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q18" value="0">
+                                Schiebst es auf den nächsten Tag
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q18" value="2">
+                                Triffst eine klare Ansage
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q18" value="1">
+                                Verweist auf andere
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">19. Druck von oben: „Jetzt entscheiden!" Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q19" value="0">
+                                Versuchst, Zeit zu gewinnen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q19" value="2">
+                                Entscheidest anhand Fakten
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q19" value="1">
+                                Entscheidest überhastet
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">20. Entscheidungen fürs Team:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q20" value="0">
+                                Triffst du ungern
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q20" value="2">
+                                Machst du transparent
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q20" value="1">
+                                Überlässt du anderen
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">21. Du machst Fehler. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q21" value="0">
+                                Schiebst Schuld ab
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q21" value="2">
+                                Stehst dazu, lernst daraus
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q21" value="1">
+                                Redest es klein
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimension 4: Selbstreflexion -->
+                <div class="dimension">
+                    <h2>🪞 Selbstreflexion & Lernbereitschaft</h2>
+                    
+                    <div class="question">
+                        <div class="question-text">22. Nach schwierigen Gesprächen:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q22" value="0">
+                                Schuld liegt beim anderen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q22" value="2">
+                                „Was hätte ich anders machen können?"
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q22" value="1">
+                                „So etwas meide ich künftig"
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">23. Feedback zu deinem Führungsstil:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q23" value="0">
+                                Wirst defensiv
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q23" value="2">
+                                Hörst zu, fragst nach Beispielen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q23" value="1">
+                                Nimmst es persönlich
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">24. Fortbildungen:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q24" value="0">
+                                Siehst du als Pflicht
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q24" value="2">
+                                Nutzt du als Chance
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q24" value="1">
+                                Hältst du für Zeitverschwendung
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">25. Fehler:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q25" value="0">
+                                Vertuscht du
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q25" value="2">
+                                Analysierst du
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q25" value="1">
+                                Rechtfertigst du
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">26. Neues lernen:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q26" value="0">
+                                Schiebst du auf
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q26" value="2">
+                                Planst du bewusst Zeit ein
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q26" value="1">
+                                Machst du halbherzig
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">27. Kritik von oben:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q27" value="0">
+                                Verteidigst du dich sofort
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q27" value="2">
+                                Hörst zu, filterst Nutzen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q27" value="1">
+                                Ziehst dich zurück
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">28. Nach Erfolgen:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q28" value="0">
+                                Denkst du, es war Zufall
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q28" value="2">
+                                Reflektierst, warum es gelang
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q28" value="1">
+                                Feierst du, ohne Analyse
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimension 5: Team-Entwicklung -->
+                <div class="dimension">
+                    <h2>🚀 Team-Entwicklung</h2>
+                    
+                    <div class="question">
+                        <div class="question-text">29. Talentierter Mitarbeiter macht Fehler. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q29" value="0">
+                                Übernimmst Aufgaben selbst
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q29" value="2">
+                                Analysierst, coachst
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q29" value="1">
+                                Hoffst, es wird besser
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">30. Mitarbeiter ist unterfordert. Du:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q30" value="0">
+                                Lässt es so
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q30" value="2">
+                                Bietest neue Aufgaben an
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q30" value="1">
+                                Wartest ab
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">31. Potenzial im Team entdecken:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q31" value="0">
+                                Zufall
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q31" value="2">
+                                Durch Feedback-Gespräche
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q31" value="1">
+                                Kaum Thema
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">32. Weiterbildung:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q32" value="0">
+                                Müssen Mitarbeiter selbst sehen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q32" value="2">
+                                Du machst konkrete Vorschläge
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q32" value="1">
+                                Nur bei Bedarf
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">33. Teamstärken:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q33" value="0">
+                                Kennst du kaum
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q33" value="2">
+                                Kennst du und nutzt sie
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q33" value="1">
+                                Spielen keine Rolle
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">34. Motivation:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q34" value="0">
+                                Liegt allein beim Mitarbeiter
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q34" value="2">
+                                Förderst du gezielt
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q34" value="1">
+                                Hoffst auf Eigenantrieb
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">35. Neue Aufgaben:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q35" value="0">
+                                Gibst du ohne Rücksprache
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q35" value="2">
+                                Stimmst du ab, erklärst Sinn
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q35" value="1">
+                                Verteilst du spontan
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dimension 6: Stressresistenz -->
+                <div class="dimension">
+                    <h2>💪 Stressresistenz & Selbstmanagement</h2>
+                    
+                    <div class="question">
+                        <div class="question-text">36. Unter Stress:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q36" value="0">
+                                Wirst du hektisch
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q36" value="2">
+                                Priorisierst klar
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q36" value="1">
+                                Machst alles selbst
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">37. Druck von oben:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q37" value="0">
+                                Gibst Stress ans Team weiter
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q37" value="2">
+                                Filterst und bleibst ruhig
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q37" value="1">
+                                Wirst gereizt
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">38. Viele Aufgaben gleichzeitig:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q38" value="0">
+                                Chaos
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q38" value="2">
+                                Struktur, To-do-Listen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q38" value="1">
+                                Verzettelst dich
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">39. Hohe Belastung:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q39" value="0">
+                                Arbeitest nonstop
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q39" value="2">
+                                Setzt klare Grenzen
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q39" value="1">
+                                Verzögerst Aufgaben
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">40. Pausen:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q40" value="0">
+                                Lässt du weg
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q40" value="2">
+                                Planst du bewusst
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q40" value="1">
+                                Vergisst du
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">41. Kritik im Stress:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q41" value="0">
+                                Wirst dünnhäutig
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q41" value="2">
+                                Atmest, hörst zu
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q41" value="1">
+                                Reagierst gereizt
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-text">42. Krisenmodus:</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q42" value="0">
+                                Überfordert
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q42" value="2">
+                                Klar, ruhig, strukturiert
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q42" value="1">
+                                Genervt
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn">📊 Auswertung anzeigen</button>
+                </div>
+            </form>
+
+            <div class="results" id="results">
+                <div class="score-card">
+                    <div class="score-label">Dein Leadership Readiness Score</div>
+                    <div class="score-number" id="totalScore">0</div>
+                    <div id="scoreInterpretation"></div>
+                </div>
+
+                <h2 style="margin-bottom: 30px; color: #2d3748;">📈 Deine Dimensionen im Detail</h2>
+                
+                <div id="dimensionResults"></div>
+
+                <div class="cta-section">
+                    <h2 style="text-align: center; color: #667eea; margin-bottom: 15px;">🎯 Deine nächsten Schritte</h2>
+                    <p style="text-align: center; color: #4a5568; margin-bottom: 30px;">
+                        Verwandle Erkenntnisse in Ergebnisse. Wähle deinen Weg.
+                    </p>
+                    
+                    <div class="cta-grid">
+                        <div class="cta-card">
+                            <div class="cta-icon">🚀</div>
+                            <h4>Express-Coaching</h4>
+                            <p>30-Minuten-Session. Fokus auf dein größtes Entwicklungsfeld. Sofort umsetzbare Impulse.</p>
+                            <a href="#" class="cta-btn">Termin buchen</a>
+                        </div>
+                        
+                        <div class="cta-card">
+                            <div class="cta-icon">📚</div>
+                            <h4>Webinar-Reihe</h4>
+                            <p>6 Live-Sessions. Alle Dimensionen vertiefen. Mit Praxisfällen und Community.</p>
+                            <a href="#" class="cta-btn">Jetzt anmelden</a>
+                        </div>
+                        
+                        <div class="cta-card">
+                            <div class="cta-icon">🎓</div>
+                            <h4>Leadership-Programm</h4>
+                            <p>12 Wochen intensive Entwicklung. Von Baustelle zur Stärke. Garantierte Transformation.</p>
+                            <a href="#" class="cta-btn">Mehr erfahren</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Track answers and progress
+        const totalQuestions = 42;
+        let answeredQuestions = new Set();
+
+        // Add event listeners to all radio buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Mark question as answered
+                answeredQuestions.add(this.name);
+                
+                // Update progress bar
+                const progress = (answeredQuestions.size / totalQuestions) * 100;
+                document.getElementById('progressBar').style.width = progress + '%';
+                
+                // Visual feedback
+                this.closest('.option').parentElement.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                this.closest('.option').classList.add('selected');
+            });
+        });
+
+        // Form submission
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Check if all questions are answered
+            if (answeredQuestions.size < totalQuestions) {
+                alert(`Bitte beantworte noch ${totalQuestions - answeredQuestions.size} Fragen.`);
+                return;
+            }
+            
+            // Calculate scores
+            const dimensions = [
+                {name: 'Kommunikations-Kompetenz', icon: '💬', questions: [1,2,3,4,5,6,7]},
+                {name: 'Konflikt-Management', icon: '⚡', questions: [8,9,10,11,12,13,14]},
+                {name: 'Entscheidungs-Stärke', icon: '🎲', questions: [15,16,17,18,19,20,21]},
+                {name: 'Selbstreflexion & Lernbereitschaft', icon: '🪞', questions: [22,23,24,25,26,27,28]},
+                {name: 'Team-Entwicklung', icon: '🚀', questions: [29,30,31,32,33,34,35]},
+                {name: 'Stressresistenz & Selbstmanagement', icon: '💪', questions: [36,37,38,39,40,41,42]}
+            ];
+            
+            let totalScore = 0;
+            const dimensionScores = [];
+            
+            dimensions.forEach(dim => {
+                let dimScore = 0;
+                dim.questions.forEach(q => {
+                    const answer = document.querySelector(`input[name="q${q}"]:checked`);
+                    if (answer) {
+                        dimScore += parseInt(answer.value);
+                    }
+                });
+                dimensionScores.push({...dim, score: dimScore, maxScore: 14});
+                totalScore += dimScore;
+            });
+            
+            // Display results
+            displayResults(totalScore, dimensionScores);
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({behavior: 'smooth'});
+        });
+        
+        function displayResults(totalScore, dimensionScores) {
+            // Show results section
+            document.getElementById('results').style.display = 'block';
+            
+            // Calculate percentage
+            const percentage = Math.round((totalScore / 84) * 100);
+            
+            // Display total score
+            document.getElementById('totalScore').textContent = percentage + '%';
+            
+            // Interpretation
+            let interpretation = '';
+            let advice = '';
+            if (totalScore >= 67) {
+                interpretation = '🌟 Leadership-Ready!';
+                advice = 'Du bist bereit zu führen. Nutze deine Stärken gezielt und bleib in der Entwicklung.';
+            } else if (totalScore >= 43) {
+                interpretation = '💡 Solide Basis';
+                advice = 'Du hast gutes Fundament. Mit gezieltem Training wird daraus Leadership-Excellence.';
+            } else {
+                interpretation = '🛠️ Entwicklungspotenzial';
+                advice = 'Jede Top-Führungskraft hat hier angefangen. Jetzt ist der perfekte Zeitpunkt zu starten.';
+            }
+            
+            document.getElementById('scoreInterpretation').innerHTML = `
+                <h3 style="margin-top: 20px; font-size: 1.8em;">${interpretation}</h3>
+                <p style="margin-top: 10px; font-size: 1.1em; opacity: 0.95;">${advice}</p>
+            `;
+            
+            // Display dimension results
+            const resultsContainer = document.getElementById('dimensionResults');
+            resultsContainer.innerHTML = '';
+            
+            dimensionScores.forEach(dim => {
+                const percentage = Math.round((dim.score / dim.maxScore) * 100);
+                let status = '';
+                let statusClass = '';
+                let insight = '';
+                
+                if (dim.score >= 12) {
+                    status = 'Stärke';
+                    statusClass = 'status-strength';
+                    insight = getStrengthInsight(dim.name);
+                } else if (dim.score >= 8) {
+                    status = 'Solide Basis';
+                    statusClass = 'status-solid';
+                    insight = getSolidInsight(dim.name);
+                } else {
+                    status = 'Entwicklungsfeld';
+                    statusClass = 'status-develop';
+                    insight = getDevelopInsight(dim.name);
+                }
+                
+                const resultHTML = `
+                    <div class="dimension-result">
+                        <h3>
+                            ${dim.icon} ${dim.name}
+                            <span class="status-badge ${statusClass}">${status}</span>
+                        </h3>
+                        <div class="dimension-bar">
+                            <div class="dimension-bar-fill" style="width: ${percentage}%">
+                                ${percentage}%
+                            </div>
+                        </div>
+                        <div class="insight">${insight}</div>
+                    </div>
+                `;
+                
+                resultsContainer.innerHTML += resultHTML;
+            });
+            
+            // Animate bars
+            setTimeout(() => {
+                document.querySelectorAll('.dimension-bar-fill').forEach(bar => {
+                    bar.style.width = bar.style.width; // Trigger animation
+                });
+            }, 100);
+        }
+        
+        function getStrengthInsight(dimension) {
+            const insights = {
+                'Kommunikations-Kompetenz': 'Menschen verstehen dich. Nutze diese Stärke, um auch schwierige Botschaften klar zu transportieren.',
+                'Konflikt-Management': 'Du bleibst ruhig, wenn es brennt. Trainiere dein Team, ebenfalls konfliktfähiger zu werden.',
+                'Entscheidungs-Stärke': 'Du triffst Entscheidungen, wo andere zögern. Mach dein Vorgehen transparent, damit andere lernen.',
+                'Selbstreflexion & Lernbereitschaft': 'Du wächst kontinuierlich. Diese Meta-Kompetenz macht dich langfristig unschlagbar.',
+                'Team-Entwicklung': 'Du siehst Potenzial in Menschen. Jetzt systematisch Talente fördern, nicht nur reaktiv.',
+                'Stressresistenz & Selbstmanagement': 'Du bleibst unter Druck klar. Zeig deinem Team, wie man mit Stress konstruktiv umgeht.'
+            };
+            return insights[dimension] || 'Starke Performance in dieser Dimension!';
+        }
+        
+        function getSolidInsight(dimension) {
+            const insights = {
+                'Kommunikations-Kompetenz': 'Grundlagen sitzen. Der nächste Schritt: Schwierige Gespräche aktiv suchen, statt vermeiden.',
+                'Konflikt-Management': 'Du gehst Konflikten nicht aus dem Weg. Lerne jetzt Moderationstechniken für komplexe Situationen.',
+                'Entscheidungs-Stärke': 'Du entscheidest, aber manchmal zögerlich. Definiere klare Entscheidungskriterien als System.',
+                'Selbstreflexion & Lernbereitschaft': 'Du bist offen für Feedback. Mach Reflexion zur täglichen Routine, nicht zum Event.',
+                'Team-Entwicklung': 'Du siehst dein Team. Jetzt strukturierte Entwicklungsgespräche etablieren.',
+                'Stressresistenz & Selbstmanagement': 'Du managst Stress meist gut. Baue Systeme, die dich entlasten, bevor Stress entsteht.'
+            };
+            return insights[dimension] || 'Gute Basis – mit Luft nach oben.';
+        }
+        
+        function getDevelopInsight(dimension) {
+            const insights = {
+                'Kommunikations-Kompetenz': 'Klare Botschaften sind Leadership-Grundlage. Starte mit einem Kommunikations-Framework.',
+                'Konflikt-Management': 'Konflikte kosten dich Energie. Lerne, sie als Chancen zu sehen – mit klaren Techniken.',
+                'Entscheidungs-Stärke': 'Entscheidungen aufschieben blockiert dein Team. Trainiere Entscheidungs-Routinen.',
+                'Selbstreflexion & Lernbereitschaft': 'Ohne Reflexion keine Entwicklung. Starte mit 5-Minuten-Journal nach jedem Tag.',
+                'Team-Entwicklung': 'Dein Team braucht deine Aufmerksamkeit. Beginne mit monatlichen 1:1-Gesprächen.',
+                'Stressresistenz & Selbstmanagement': 'Stress frisst deine Kapazität. Lerne Priorisierung und Delegation systematisch.'
+            };
+            return insights[dimension] || 'Hier liegt dein größtes Wachstumspotenzial.';
+        }
+    </script>
+</body>
+</html>
